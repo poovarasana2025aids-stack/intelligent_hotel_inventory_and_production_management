@@ -15,8 +15,7 @@ function Login() {
 
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
             <p className="text-center text-gray-500 mb-6">
-                    Hotel Inventory Management system
-                </p>
+                    Hotel Inventory Management System </p>
 
                 <h2 className="text-xl font-semibold mb-5">Login</h2>
 
