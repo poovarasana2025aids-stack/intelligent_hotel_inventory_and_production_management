@@ -9,14 +9,14 @@ node_modules/
 # Allow example environment file
 !.env.example
 
-# Ignore build files
+# Build files
 dist/
 build/
 
-# Ignore logs
+# Logs
 *.log
 npm-debug.log*
 
-# Ignore OS files
+# OS files
 .DS_Store
 Thumbs.db
