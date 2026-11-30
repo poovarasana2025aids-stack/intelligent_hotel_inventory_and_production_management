@@ -1,7 +1,7 @@
 function KitchenDashboard() {
 
     return (
-        <div>Kitchen Staff Dashboard</div>
+        <div>Kitchen Staff Dashboard view</div>
     );
 }
 
