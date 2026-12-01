@@ -3,17 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../../components/registerschema";
-import { registerAPI } from "../../utils/api";
+// import { registerAPI } from "../../utils/api";
 import API from "../../components/api";
 
 function Register() {
     const navigate = useNavigate();
-
-    const {
-        register,
-        handleSubmit,
-        formState: { errors, isSubmitting }
-    } = useForm({
+     const {  register, handleSubmit,  formState: { errors, isSubmitting }  } = useForm({
         resolver: zodResolver(registerschema)
     });
 
@@ -28,8 +23,6 @@ function Register() {
                 role: data.role,
                 branch: data.branch
             };
-
-            // Send registration data to backend
             const response = await API.post(
                 "/api/users/register",
                 newUser
@@ -37,11 +30,10 @@ function Register() {
 
             alert(response.data.message);
 
-            // Navigate to login after successful registration
             navigate("/");
 
-        } catch (error) {
-            //alert(error.message);
+        } catch(error) {
+            console.log(error)
             alert(error.response?.data?.message || "Registration failed");
         }
     }

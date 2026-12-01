@@ -6,7 +6,6 @@ const userSchema = new mongoose.Schema(
             required: true,
             trim: true
         },
-
         email: {
             type: String,
             required: true,
@@ -14,22 +13,18 @@ const userSchema = new mongoose.Schema(
             lowercase: true,
             trim: true
         },
-
         password: {
             type: String,
             required: true
         },
-
         age: {
             type: Number,
             required: true
         },
-
         phone: {
             type: String,
             required: true
         },
-
         role: {
             type: String,
             required: true,
@@ -41,7 +36,6 @@ const userSchema = new mongoose.Schema(
                 "Purchase Manager"
             ]
         },
-
         branch: {
             type: String,
             required: true,
