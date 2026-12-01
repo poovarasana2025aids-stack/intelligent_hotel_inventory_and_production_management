@@ -1,50 +1,47 @@
-const mongoose = require("mongoose");
-const userSchema = new mongoose.Schema(
-    {
-        name: {
-            type: String,
-            required: true,
-            trim: true
-        },
-        email: {
-            type: String,
-            required: true,
-            unique: true,
-            lowercase: true,
-            trim: true
-        },
-        password: {
-            type: String,
-            required: true
-        },
-        age: {
-            type: Number,
-            required: true
-        },
-        phone: {
-            type: String,
-            required: true
-        },
-        role: {
-            type: String,
-            required: true,
-            enum: [
-                "Hotel Manager",
-                "Storekeeper",
-                "Executive Chef",
-                "Kitchen Staff",
-                "Purchase Manager"
-            ]
-        },
-        branch: {
-            type: String,
-            required: true,
-            trim: true
-        }
+const mongoose=require("mongoose");
+const userSchema=new mongoose.Schema({
+    name:{
+        type:String,
+        required:[true,"Name is required"],
+        trim:true,
+        minlength:[3,"Name must contains minimum od 3 characters"]
     },
-    {
-        timestamps: true
+    email:{
+        type:String,
+        required:true,
+        unique:true,
+        lowercase:true,
+        trim:true
+    },
+    password:{
+        type:String,
+        required:true,
+        minlength:[8,"password must have minimum 8 characters"]
+    },
+    age:{
+        type:Number,
+        required:true
+    },
+    phone:{
+        type:String,
+        required:true
+    },
+    role:{
+        type:String,
+        required:true,
+        enum:[
+            "Hotel Manager",
+            "Storekeeper",
+            "Executive Chef",
+            "Kitchen Staff",
+            "Purchase Manager"
+            ]
+    },
+    branch:{
+        type:String,
+        required:true,
+        trim:true
     }
-);
+    })
 
-module.exports = mongoose.model("User", userSchema);
+module.exports=mongoose.model("User",userSchema);

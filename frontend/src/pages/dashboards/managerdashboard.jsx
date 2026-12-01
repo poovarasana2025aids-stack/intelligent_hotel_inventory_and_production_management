@@ -1,17 +1,53 @@
+import { useState,useEffect } from "react";
+import API from "../../components/api";
+
 function ManagerDashboard() {
-    
-    const checkendpoint=async()=>{
-    const response=await API.get("/api/get");
-    console.log(response.data)
-}
+    const [usedata,setUsedata]=useState([])
+    useEffect(()=>{
+        const getUsers=async()=>{
+        try{ 
+        const response=await API.get("/api/users/getusers");
+        if(response.data.success===true){ 
+            setUsedata(response.data.data)
+        }else{
+            console.log(response.data.message)
+        }
+        }catch(error){
+            console.log(error.response.data)
 
+        }
+    }
+    getUsers();
+    },[])
     return (
-        <> 
-       <h1>Manager Dashboard</h1>
-    <button onClick={checkendpoint}>Click API</button>
-    </>
+        <>
+        <div>Manager Dashboard</div>
+        <table>
+        <thead>
+            <tr>
+            <th>Sl.No</th>
+            <th>user id</th>
+            <th>name</th>
+            <th>email</th>
+            <th>age</th>
+            </tr>
+            </thead>
+            <tbody>
+            {usedata.map((user,index)=>(
+                <tr key={user._id}>
+                    <td>{index+1}</td>
+                    <td>{user._id}</td>
+                     <td>{user.name}</td>
+                      <td>{user.email}</td>
+                       <td>{user.age}</td>
 
-    );
+                </tr>
+         ))
+        }
+        </tbody>
+        </table>
+        </>
+      );
 }
 
 export default ManagerDashboard;
