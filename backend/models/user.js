@@ -31,7 +31,7 @@ const userSchema=new mongoose.Schema({
         required:true,
         enum:[
             "Hotel Manager",
-            "Storekeeper",
+            "Store keeper",
             "Executive Chef",
             "Kitchen Staff",
             "Purchase Manager"

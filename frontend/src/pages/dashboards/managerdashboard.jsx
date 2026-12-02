@@ -5,8 +5,13 @@ function ManagerDashboard() {
     const [usedata,setUsedata]=useState([])
     useEffect(()=>{
         const getUsers=async()=>{
-        try{ 
-        const response=await API.get("/api/users/getusers");
+        try{
+        const token=localStorage.getItem("token")
+        const response=await API.get("/api/users/getusers",{
+         headers:{
+              Authorization:`Bearer ${token}`  
+            }
+        })
         if(response.data.success===true){ 
             setUsedata(response.data.data)
         }else{

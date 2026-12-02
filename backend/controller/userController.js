@@ -1,5 +1,6 @@
 const User=require("../models/user")
-const bcrpt=require("bcrypt")
+const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
 
 const registerUser=async(req,res)=>{
     try{
@@ -17,7 +18,7 @@ const registerUser=async(req,res)=>{
                 data:email
             })
         }
-        const hashedpassword=await bcrpt.hash(password,10);
+        const hashedpassword=await bcrypt.hash(password,10);
         const data=new User({
             name,
             email,
@@ -71,27 +72,45 @@ const loginuser=async(req,res)=>{
                 success:false,
                 message:"Email and password are required"
             })
-        }
-        const user=await User.findOne({email})
-        if(!user){
-            return res.status(400).json({
-                success:false,
-                message:"no user id found"
+    }
+    const user=await User.findOne({email})
+    if(!user){
+        return res.status(400).json({
+            success:false,
+            message:"no user id found"
+        })
+    }
+    const validpassword=await bcrypt.compare( 
+        password,user.password
+    )
+    if(!validpassword){
+        return res.status(400).json({
+            success:false,
+            message:"Password is wrong"
             })
-        }
-        const validpassword=await bcrpt.compare(
-            password,user.password
-        )
-        if(!validpassword){
-            return res.status(400).json({
-                success:false,
-                message:"Password is wrong"
-            })
-        }
-        return res.status(200).json({
+    }
+    const token=jwt.sign({
+    id:user._id,
+    role:user.role
+},
+process.env.JWT_SECRET,{
+    expiresIn:"1d"
+})
+console.log(token)
+        
+         res.status(200).json({
             success:true,
             message:"Login success",
-            data: user
+            token:token,
+            user:{
+                id:user._id,
+                name:user.name,
+                email:user.email,
+                age:user.age,
+                phone:user.phone,
+                role:user.role,
+                branch:user.branch
+        }
         });
     }catch(error){
         console.log(error);

@@ -15,7 +15,7 @@ function App(){
             <Route path="/" element={<Login />}/>
             <Route path="/register" element={<Register />} />
             <Route path="/managerdashboard" element={<ManagerDashboard/>}/>
-            <Route path="/storekeeper/dashboard" element={<StorekeeperDashboard/>}/>
+            <Route path="/storekeeperdashboard" element={<StorekeeperDashboard/>}/>
             <Route path="/chefdashboard" element={<ChefDashboard/>}/>
             <Route path="/kitchendashboard" element={<KitchenDashboard/>}/>
             <Route path="/purchasedashboard" element={<PurchaseDashboard/>}/>

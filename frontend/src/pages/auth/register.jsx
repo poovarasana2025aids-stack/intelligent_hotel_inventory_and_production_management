@@ -69,7 +69,7 @@ function Register(){
                     <select {...register("role")} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white" >
                         <option value="">Select Role</option>
                         <option value="Hotel Manager">Hotel Manager</option>
-                         <option value="Storekeeper">Storekeeper</option>
+                         <option value="Store keeper">Store keeper</option>
                         <option value="Executive Chef">Executive Chef</option>
                         <option value="Kitchen Staff">Kitchen Staff</option>
                         <option value="Purchase Manager">Purchase Manager</option>

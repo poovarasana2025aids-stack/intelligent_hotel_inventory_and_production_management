@@ -20,12 +20,16 @@ function Login() {
             const response = await API.post("/api/users/login",logindata)
             console.log(response.data);
             if(response.data.success===true){
+                localStorage.setItem("token",response.data.token)
                 alert("Login Success");
-                const user = response.data.data
+                const user = response.data.user
+                console.log(user);
+                console.log(user.role);
+
                 if(user.role === "Hotel Manager"){
                 navigate("/managerdashboard");
             }
-            else if(user.role==="Storekeeper"){
+            else if(user.role==="Store keeper"){
                 navigate("/storekeeperdashboard");
             }
             else if(user.role==="Executive Chef"){
@@ -42,8 +46,8 @@ function Login() {
             }
         }
         }catch(error){
-            console.log(error.response?.data);
-            alert("Login failed");
+           // console.log(error.response?.data);
+            alert(error.response?.data?.message|| "Login failed");
     }
     }
 return (
