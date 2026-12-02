@@ -3,16 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import API from "../../components/api";
 
 function Login() {
-    const [logindata, setLogindata] = useState({
+    const [logindata,setLogindata]=useState({
         email: "",
         password: ""
-    });
-    const navigate = useNavigate();
+    })
+    const navigate=useNavigate();
     function handleChange(e){
         setLogindata({
             ...logindata,
             [e.target.name]: e.target.value
-        });
+        })
     }
     const handlesubmit=async(event)=>{
         event.preventDefault();
@@ -59,7 +59,7 @@ return (
                     </div>
                     <div className="mb-6">
                         <label className="block text-sm font-semibold text-gray-700 mb-2"> Password</label>
-                        <input type="password" placeholder="Enter password" name="password" value={logindata.password} onChange={handleChange} required
+                        <input type="password" placeholder="Enter the password" name="password" value={logindata.password} onChange={handleChange} required
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
                     </div>
                     <button type="submit"
