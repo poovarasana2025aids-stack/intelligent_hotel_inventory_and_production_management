@@ -26,7 +26,7 @@ function ManagerDashboard() {
     },[])
     return (
         <>
-        <div>Manager Dashboard</div>
+        <div>Manager Dashboard View</div>
         <table>
         <thead>
             <tr>
