@@ -17,6 +17,8 @@ function Register(){
             if(response.data.success === true){
                 alert("Register Success");
                 navigate("/");
+            }else{
+                alert(response.data.message)
             }
          }
         catch(error){
@@ -29,10 +31,10 @@ function Register(){
         <>
         <div className="min-h-screen bg-[#f7f9fc] flex items-center justify-center p-4">
             <div className="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-                <div className="text-center mb-7">
-                    <h2 className="text-3xl font-bold text-center mt-5 text-gray-900">Register Page</h2>
-                </div>
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="text-center mb-7">
+                <h2 className="text-3xl font-bold text-center mt-5 text-gray-900">Register Page</h2>
+            </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>

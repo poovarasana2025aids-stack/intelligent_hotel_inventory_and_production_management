@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from "../../components/api";
+import { jwtDecode} from "jwt-decode";
 
 function Login() {
     const [logindata,setLogindata]=useState({
@@ -21,25 +22,29 @@ function Login() {
             console.log(response.data);
             if(response.data.success===true){
                 localStorage.setItem("token",response.data.token)
+                const decode=jwtDecode(response.data.token)
+                console.log(decode)
+                console.log(decode.role)
+                
                 alert("Login Success");
                 const user = response.data.user
-                console.log(user);
-                console.log(user.role);
+               // console.log(user);
+                //console.log(user.role);
 
-                if(user.role === "Hotel Manager"){
-                navigate("/managerdashboard");
+                if(decode.role==="Hotel Manager"){
+                navigate("/managerdashboard",{state:user})
             }
-            else if(user.role==="Store keeper"){
-                navigate("/storekeeperdashboard");
+            else if(decode.role==="Store keeper"){
+                navigate("/storekeeperdashboard",{state:user})
             }
-            else if(user.role==="Executive Chef"){
-                navigate("/chefdashboard");
+            else if(decode.role==="Executive Chef"){
+                navigate("/chefdashboard",{state:user})
             }
-            else if(user.role==="Kitchen Staff"){
-                navigate("/kitchendashboard");
+            else if(decode.role==="Kitchen Staff"){
+                navigate("/kitchendashboard",{state:user})
             }
-            else if(user.role==="Purchase Manager"){
-                navigate("/purchasedashboard");
+            else if(decode.role==="Purchase Manager"){
+                navigate("/purchasedashboard",{state:user})
             }
             else{
                 alert("Invalid user role")
@@ -48,6 +53,8 @@ function Login() {
         }catch(error){
            // console.log(error.response?.data);
             alert(error.response?.data?.message|| "Login failed");
+            console.log("Status code",error.response?.status);
+            console.log("backend response",error.response?.data);
     }
     }
 return (
