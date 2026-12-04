@@ -18,7 +18,7 @@ function Login() {
     const handlesubmit=async(event)=>{
         event.preventDefault();
         try{
-            const response = await API.post("/api/users/login",logindata)
+            const response = await API.post("/api/auth/login",logindata)
             console.log(response.data);
             if(response.data.success===true){
                 localStorage.setItem("token",response.data.token)
