@@ -37,13 +37,13 @@ function Register(){
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
                     <input type="text" placeholder="Enter your name"  {...register("name")}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"/>
                     <p className="text-red-500 text-xs mt-1">{errors.name?.message}</p>
                         </div>
                         <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Work Email</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
                     <input type="email" placeholder="Enter your email" {...register("email")}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"/>
                         <p className="text-red-500 text-xs mt-1">{errors.email?.message}</p>
@@ -79,7 +79,7 @@ function Register(){
                     <p className="text-red-500 text-xs mt-1"> {errors.role?.message}</p>
                 </div>
                 <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1"> Hotel Branch</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Hotel Branch</label>
                 <input type="text" placeholder="Enter your hotel branch" {...register("branch")}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"/>
                 <p className="text-red-500 text-xs mt-1">{errors.branch?.message}</p>
