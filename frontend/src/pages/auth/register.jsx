@@ -88,7 +88,7 @@ function Register(){
                 <button type="submit" className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg transition-colors cursor-pointer" > Submit</button>
             </form>
             <p className="text-center text-sm text-gray-500 mt-6"> Already have an account?
-            <span onClick={() => navigate("/")} className="text-teal-700 font-semibold ml-2 hover:underline cursor-pointer">  Login</span>
+            <span onClick={()=> navigate("/")} className="text-teal-700 font-semibold ml-2 hover:underline cursor-pointer">  Login</span>
             </p>
             </div>
         </div>
