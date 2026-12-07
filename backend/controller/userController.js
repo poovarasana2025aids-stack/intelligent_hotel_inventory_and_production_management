@@ -20,12 +20,13 @@ catch(error){
 const getuserbyid=async(req,res)=>{
     try{
         const userdata=await User.findById(req.user.id).select("-password");
-        if(!userdata){
+        {/*if(!userdata){
             return res.status(404).json({
                 success:false,
                 message:"User not found"
             })
         }
+            */}
         res.status(200).json({
             success:true,
             message:"data fetched successfully",
@@ -38,5 +39,49 @@ const getuserbyid=async(req,res)=>{
         });
     }
 }
+const updateuserprofile=async(req,res,next)=>{
+    try{
+        const {id,name,email,age}=req.body
+        const update={}
+        if(id===undefined){
+            return res.status(400).json({
+                success:false,
+                message:"need id to update"
+            })
+        }
+        if(name!==undefined)update.name=name
+        if(email!==undefined)update.email=email
+        if(age!==undefined)update.age=age
 
-module.exports = {getusers,getuserbyid};
+        if(Object.keys(update).length===0){
+            return res.status(400).json({
+                success:false,
+                message:"No Valid fields provided for update || No new data to update"
+            })
+        }
+        const updateuser=await User.findByIdAndUpdate(
+            id,
+            update,
+            {
+                new:true,
+                runValidators:true
+            }
+        ).select("-password")
+        if(!updateuser){
+            return res.status(404).json({
+                success:false,
+                message:"User not found"
+            })
+        }
+        res.status(200).json({
+            success:true,
+            message:"User profile updated successfully",
+            data:updateuser
+        })
+
+    }catch(error){
+        next(error)
+    }
+}
+
+module.exports = {getusers,getuserbyid,updateuserprofile};

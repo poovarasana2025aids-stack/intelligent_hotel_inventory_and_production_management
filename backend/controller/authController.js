@@ -8,7 +8,7 @@ const registerUser=async(req,res)=>{
         //if (!name || !email || !password || !age || !phone || !role || !branch) {
             //return res.status(400).json({
             //success: false,
-            // message: "All fields are required"
+            // message: "All fields are required" 
            // }) }
         const existinguser=await User.findOne({email})
         if(existinguser){
