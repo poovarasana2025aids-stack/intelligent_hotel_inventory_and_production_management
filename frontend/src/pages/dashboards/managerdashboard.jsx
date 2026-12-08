@@ -27,6 +27,7 @@ function ManagerDashboard() {
     return (
         <>
         <div>Manager Dashboard View</div>
+        {usedata.length>0? (
         <table>
         <thead>
             <tr>
@@ -51,6 +52,9 @@ function ManagerDashboard() {
         }
         </tbody>
         </table>
+        ):(
+            <h3>No data found in database</h3>
+        )}
         </>
       );
 }
