@@ -1,4 +1,5 @@
 const User=require("../models/user")
+const cloudinary = require("../config/cloudinary");
 
 const getusers=async(req,res)=>{
     try{
@@ -83,7 +84,7 @@ const updateuserprofile=async(req,res,next)=>{
         next(error)
     }
 }
-const uploadProfilePhoto=async(req,res)=>{
+const uploadProfilePhoto=async(req,res,next)=>{
     try{
         if(!req.file){
             return res.status(400).json({
@@ -91,36 +92,47 @@ const uploadProfilePhoto=async(req,res)=>{
                 message:"Please upload an image"
             })
         }
-
-        const fileExtension=req.file.mimetype.split("/")[1]
-        const fileName=`profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`
-
-        const command=new PutObjectCommand({
-            Bucket:process.env.AWS_S3_BUCKET_NAME,
-            Key:fileName,
-            Body:req.file.buffer,
-            ContentType:req.file.mimetype
+        const result=await new Promise((resolve,reject)=>{
+            cloudinary.uploader.upload_stream(
+                {
+                    folder:"profile-photos",
+                    public_id:req.user.id,
+                    resource_type:"image",
+                    overwrite:true
+                },
+                (error,result)=>{
+                    if(error){
+                        reject(error)
+                    }else{
+                        resolve(result)
+                    }
+                }
+            ).end(req.file.buffer);
         })
-        await s3.send(command)
+
         const updateUser=await User.findByIdAndUpdate(
             req.user.id,
             {
-                profilePhotoKey:fileName
+                profilePhoto: result.secure_url,
+                profilePhotoPublicId: result.public_id
             },
             {
-                new:true
+                new: true
             }
         )
+
         if(!updateUser){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"User not found"
             })
         }
+
         return res.status(200).json({
             success:true,
             message:"Profile photo uploaded successfully",
-            imageKey:fileName
+            imageUrl:result.secure_url,
+            publicId:result.public_id
         })
     }
     catch(error){
@@ -137,26 +149,16 @@ const getProfilePhoto=async(req,res)=>{
                 message:"User not found"
       })
     }
-    if(!user.profilePhotoKey){
+    if(!user.profilePhoto){
         return res.status(404).json({
             success:false,
             message:"Profile photo not found"
       })
     }
-
-    const command=new GetObjectCommand({
-      Bucket:process.env.AWS_S3_BUCKET_NAME,
-      Key:user.profilePhotoKey
-    })
-
-    const imageUrl=await getSignedUrl(s3,command,{
-      expiresIn:3600
-    })
-
     return res.status(200).json({
       success:true,
       message:"Profile photo retrieved successfully",
-      imageUrl
+      imageUrl:user.profilePhoto
     })
 
   }catch(error){
