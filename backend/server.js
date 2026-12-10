@@ -14,7 +14,8 @@ const app=express()
 //app.use(cors())
 
 const allowedorigins=[
-     "http://localhost:5173"
+     "http://localhost:5173",
+     "https://intelligent-hotel-inventory-and-pro.vercel.app"
 ]
 const corsOptions={
     origin:function(origin,callback){
